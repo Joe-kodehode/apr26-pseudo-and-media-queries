@@ -1,0 +1,269 @@
+/* CSS Variables */
+
+:root {
+  /* Colors */
+  --color-primary: #5a3825;
+  --color-secondary: #d3b88c;
+  --color-bg: #faf7f2;
+  --color-text: #2a2a2a;
+  --color-text-light: #ffffff;
+  --color-card-odd: #f0e8dd;
+
+  /* Typography */
+  --font-family: sans-serif;
+  --font-size-base: 1rem;
+  --font-size-lg: 2rem;
+  --font-size-xl: 3rem;
+
+  /* Spacing */
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+
+  /* Border radius */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+}
+
+/* Simple css reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessability */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid orange;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+header {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+nav a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  position: relative;
+  font-weight: bold;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-secondary);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav li:first-child a {
+  color: gold;
+}
+
+/* Hero styling */
+.hero {
+  background: url("https://images.unsplash.com/photo-1510626176961-4b57d4fbad03")
+    center/cover no-repeat;
+  color: var(--color-text-light);
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.hero h2 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero h2::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 7rem;
+  background-color: var(--color-secondary);
+  margin: 0.5rem auto 0;
+}
+
+.btn {
+  background: var(--color-secondary);
+  color: var(--color-text);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: inline-block;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.5s ease;
+}
+
+.btn:hover {
+  background: #f0dcb8;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+section {
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+}
+
+section h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  width: 7rem;
+  height: 0.2rem;
+  background: var(--color-primary);
+  display: block;
+  margin: 0.5rem auto 0;
+}
+
+#our-coffee p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.coffee-items {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.coffee-card {
+  width: 20rem;
+  background: var(--color-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 2px 4px black;
+}
+
+.coffee-card:nth-child(odd) {
+  background: var(--color-card-odd);
+}
+
+.coffee-card:hover {
+  transform: translateY(-0.4rem);
+  box-shadow: 0 4px 8px white;
+}
+
+.coffee-card h3::before {
+  content: "🐱‍👤";
+}
+
+form {
+  max-width: 35rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+input,
+textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+}
+
+footer {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  text-align: center;
+  padding: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+button {
+  border: none;
+}
+
+/* Media Queries! */
+
+@media (max-width: 770px) {
+  header {
+    flex-direction: column;
+    align-items: start;
+    padding: var(--spacing-sm);
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .coffee-item {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+  }
+
+  .coffee-card:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+
+  .hero {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1a1a1a;
+    --color-text: #fff;
+  }
+
+  .coffee-items h3,
+  .coffee-items p {
+    color: #1a1a1a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: none !important;
+    transform: none !important;
+  }
+}
